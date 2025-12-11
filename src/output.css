@@ -1,0 +1,185 @@
+/* Modernized Tailwind-like utility base with accessible focus, smooth transitions,
+   theme variables, nicer scrollbar, and a few ready-to-use components. */
+
+/* Theme variables */
+:root{
+  --bg: 255 255 255;            /* light bg (RGB) */
+  --fg: 17 24 39;               /* text (RGB) */
+  --muted: 100 116 139;         /* muted text (RGB) */
+  --accent: 59 130 246;         /* accent blue (RGB) */
+  --accent-2: 16 185 129;       /* secondary accent (RGB) */
+  --surface: 248 250 252;       /* card/bg (RGB) */
+  --radius: 12px;
+  --radius-sm: 6px;
+  --gap: 1rem;
+  --shadow-sm: 0 1px 2px rgba(2,6,23,0.06);
+  --shadow-md: 0 6px 18px rgba(2,6,23,0.08);
+  --transition-fast: 160ms;
+  --transition-base: 280ms;
+  --ring-width: 4px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg: 17 24 39;
+    --fg: 241 245 249;
+    --muted: 148 163 184;
+    --accent: 99 102 241;
+    --accent-2: 34 197 94;
+    --surface: 20 23 28;
+    --shadow-sm: 0 6px 18px rgba(2,6,23,0.6);
+    --shadow-md: 0 20px 40px rgba(2,6,23,0.6);
+  }
+}
+
+/* Global reset & base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+html,body{
+  height:100%;
+  margin:0;
+  padding:0;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height:1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Layout utilities */
+.mx-auto { margin-left:auto; margin-right:auto; }
+.flex { display:flex; }
+.flex-1 { flex:1 1 0%; }
+.items-center { align-items:center; }
+.justify-between { justify-content:space-between; }
+.min-h-screen { min-height:100vh; }
+.container {
+  width:100%;
+  max-width:1100px;
+  padding-inline:1rem;
+  margin-inline:auto;
+}
+
+/* Spacing helpers (small set) */
+.p-2 { padding: .5rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.m-2 { margin: .5rem; }
+.m-4 { margin: 1rem; }
+
+/* Borders & radii */
+.border { border-width:1px; border-style:solid; border-color: rgba(var(--muted),0.12); }
+.rounded { border-radius: var(--radius); }
+.rounded-sm { border-radius: var(--radius-sm); }
+
+/* Text */
+.text-center { text-align:center; }
+.muted { color: rgb(var(--muted)); }
+
+/* Buttons */
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:.5rem;
+  padding:.5rem 1rem;
+  border-radius: 999px;
+  cursor:pointer;
+  user-select:none;
+  background: linear-gradient(180deg, rgba(var(--accent),0.12), rgba(var(--accent),0.08));
+  color: rgb(var(--accent));
+  border: 1px solid rgba(var(--accent),0.14);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+.btn:active { transform: translateY(1px) scale(.998); }
+.btn.secondary {
+  background: transparent;
+  color: rgb(var(--fg));
+  border: 1px solid rgba(var(--muted),0.12);
+}
+.btn.ghost {
+  background: transparent;
+  border: none;
+  color: rgb(var(--muted));
+}
+
+/* Cards */
+.card {
+  background-color: rgb(var(--surface));
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(var(--muted),0.06);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(2,6,23,0.06); }
+
+/* Focus & accessible ring (replaces previous :focus ring hack) */
+:focus {
+  outline: none;
+  scroll-margin-top: 1rem;
+}
+:focus-visible {
+  box-shadow: 0 0 0 calc(var(--ring-width)) rgba(var(--accent),0.12), 0 0 0 calc(var(--ring-width) + 2px) rgba(var(--accent),0.06);
+  border-radius: 8px;
+}
+
+/* Smooth interactive transitions for common elements */
+button, a, input, select, textarea {
+  transition: box-shadow var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+  border-radius: 8px;
+}
+
+/* Improved scrollbar */
+::-webkit-scrollbar { width: 10px; height:10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--muted),0.18);
+  border-radius: 999px;
+  border: 2px solid rgba(var(--bg),0.0);
+}
+::-webkit-scrollbar-thumb:hover { background-color: rgba(var(--muted),0.26); }
+
+/* Utility: subtle divider */
+.divider {
+  height:1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--muted),0.06), transparent);
+  margin: .75rem 0;
+}
+
+/* Tiny responsive helpers */
+@media (max-width:720px) {
+  .container { padding-inline: .75rem; }
+  .card { padding: .75rem; }
+  .btn { padding: .45rem .75rem; }
+}
+
+/* Small accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Developer-friendly: custom property fallback for older browsers */
+@property --ring-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 4px;
+}
+
+/* OPTIONAL: utility to create subtle glass effect */
+.glass {
+  background: linear-gradient(180deg, rgba(var(--bg),0.6), rgba(var(--bg),0.5));
+  backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(var(--muted),0.06);
+  border-radius: var(--radius);
+}
+
+/* END */
+
